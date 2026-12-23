@@ -178,6 +178,14 @@ dt{font-weight:700;color:var(--gold)}dd{margin:0}
 @media(max-height:430px){.touch #msg{top:var(--t);width:44vw}#btns{grid-template-columns:repeat(3,76px)}#btns [data-k=Space]{height:58px}#btns button{height:50px}.exp #spec{grid-column:span 2;height:50px!important}.touch #card{top:calc(var(--t) + 4px)!important;left:34vw!important;width:32vw!important}.touch.exp #radar{inset:calc(var(--t) + 50px) calc(var(--r) + 58px) auto auto!important}#stick{bottom:90px}h1{font-size:44px}#lead{display:none}}
 @media(max-height:430px){.touch #radar{inset:calc(var(--t) + 50px) calc(var(--r) + 58px) auto auto!important;width:88px!important;height:88px!important}}
 @media(max-width:600px){#goal,#score{font-size:18px}}
+/* on a computer the menu is one bar of tabs that drop down */
+.tabs #menu{justify-content:flex-start;gap:24px;background:linear-gradient(#050b1cc0,#050b1c30 46%,transparent 70%)}
+#bar{position:relative;display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}#bar #go{min-width:150px;min-height:60px}#bar>button{min-height:60px}
+.tab{display:grid;grid-template-columns:auto auto;gap:3px 14px;align-items:center;text-align:left;padding:0 14px 0 16px}.tab small{font-size:13px;font-weight:600;color:var(--gold);align-self:end}.tab b{font-size:17px;font-weight:650;grid-row:2;align-self:start}.tab svg{grid-column:2;grid-row:1/3;transition:transform .15s}
+.tab:hover{background:#12344fe6}.tab[aria-expanded=true]{background:#e9f5f4;color:#0b2236;border-color:#e9f5f4}.tab[aria-expanded=true] small{color:#37566a}.tab[aria-expanded=true] svg{transform:rotate(180deg)}.tab.new{border-color:var(--gold)}
+.drop{position:absolute;top:calc(100% + 8px);left:0;z-index:5;max-width:100%;overflow:auto;padding:18px;background:#071a2cf5;border:1px solid #9fd8dc66;display:grid;gap:16px;justify-items:start}.drop h2{margin:0 0 -8px;font-size:15px;font-weight:700;color:var(--gold)}.drop .bt{display:flex;flex-wrap:wrap;gap:10px}
+.drop #maps{display:grid;grid-template-columns:repeat(3,1fr)}.drop #shipBox{flex:none;width:100%;max-width:none;box-sizing:border-box;background:#0e2a42}.drop .list{display:grid;grid-template-columns:1fr 1fr;gap:10px}.drop .list button{text-align:left;min-width:180px}.drop #keys{display:grid;padding:0;background:none;width:min(1110px,86vw);gap:8px 20px;font-size:14px;grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}.nx{display:none!important}.exp .nx{display:flex!important}.drop #modes button{min-width:130px}.tabs #help{display:none}
+@media(prefers-reduced-motion:reduce){.tab svg{transition:none}}
 </style>
 </head>
 <body>
@@ -240,7 +248,7 @@ dt{font-weight:700;color:var(--gold)}dd{margin:0}
       <div><dt>Shift and C together</dt><dd>Drift: slide one way, aim another. On a phone, slide from Boost to Brake</dd></div>
       <div><dt>1, 2 and 3, or tap a bar</dt><dd>More power to engines, weapons or shields. Again to balance</dd></div>
       <div><dt>H and L near home</dt><dd>H slows the ship down, L lands it for you. You can also land by touching a pad from above. Walk with W A S D, drag to look around, E to use things</dd></div>
-      <div><dt>Mouse flying</dt><dd>Turn it on in this menu. Point to steer, left click fires, right click uses the special, middle click rolls, scroll sets the speed and boosts</dd></div>
+      <div><dt>Mouse flying</dt><dd>Turn it on under Options. Point to steer, left click fires, right click uses the special, middle click rolls, scroll sets the speed and boosts</dd></div>
       <div><dt>Y</dt><dd>Say something to friends who fly with you</dd></div>
       <div><dt>P</dt><dd>Pause, and take photos</dd></div>
     </dl>
@@ -1309,7 +1317,7 @@ const MOUSE=(()=>{const has=matchMedia('(any-pointer:fine)').matches,GEAR=[16,.4
   function show(){const v=M.live;if(v!==shown){shown=v;document.body.classList.toggle('mfly',v)}$('mse').hidden=!v;if(!v)return;const cx=innerWidth/2,cy=innerHeight/2,r=R(),dx=px-cx,dy=py-cy,l=Math.hypot(dx,dy)||1,k=Math.min(l,r*1.02);$('mseP').style.transform=`translate(${cx+dx/l*k}px,${cy+dy/l*k}px)`;$('mseP').style.opacity=over?0:armed?1:.55;$('mseL').style.transform=`translate(${cx}px,${cy}px) rotate(${Math.atan2(dy,dx)}rad)`;$('mseL').style.width=Math.max(0,k-34)+'px';$('mseL').style.opacity=armed&&!over&&k>40?1:0;$('mseC').hidden=armed}
   const free=e=>e.target===renderer.domElement||e.target===$('pad')||e.target===document.body||e.target===document.documentElement,at=e=>{px=e.clientX;py=e.clientY;seen=true;M.gone=false;over=!free(e)&&!e.buttons};
   addEventListener('pointermove',e=>{if(e.pointerType==='mouse')at(e)});document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')M.gone=true});
-  addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||mode!=='play'||!free(e))return;if(!on){if(e.button===0&&!intro&&has&&!store.get('mhint')){store.set('mhint',1);say('You can fly with the mouse too. Pause and turn on Mouse flying',5)}return}at(e);if(intro)return;if(e.button===0)keys.add('Mouse0')});
+  addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||mode!=='play'||!free(e))return;if(!on){if(e.button===0&&!intro&&has&&!store.get('mhint')){store.set('mhint',1);say('You can fly with the mouse too. Pause, open Options and turn on Mouse flying',5)}return}at(e);if(intro)return;if(e.button===0)keys.add('Mouse0')});
   // with two buttons down the browser sends mouse events only, so the buttons are read here
   addEventListener('mousedown',e=>{if(!on||mode!=='play'||!free(e))return;if(e.button===1)e.preventDefault();if(intro||HOME.LD)return;if(e.button===0)keys.add('Mouse0');else if(e.button===2)press('KeyX');else if(e.button===1)press('KeyR')});
   addEventListener('mouseup',e=>{if(e.button===0)keys.delete('Mouse0')});addEventListener('pointerup',e=>{if(e.pointerType==='mouse'&&!(e.buttons&1))keys.delete('Mouse0')});addEventListener('pointercancel',()=>keys.delete('Mouse0'));
@@ -3774,6 +3782,21 @@ var LIVE=(()=>{
     radar(at){for(const p of pals.values())if(p.here&&rd?.g!=='duel')at(p.pos,p.col,7)},
     who(id){const p=typeof id==='string'&&id.startsWith('p:')&&pals.get(id.slice(2));if(!p)return id?.startsWith?.('p:')?{id,n:'A friend',c:'A friend',trim:'#7fe3dc',f:CREW.mine(),v:[420,'triangle'],say:{}}:undefined;const e=p.s.e;return{id,n:p.s.n,c:p.s.n,trim:p.col,f:CREW.mine({kind:e[0],tone:clamp(e[1],0,6),hair:e[2],hc:e[3],gear:e[4],suit:e[5],mood:e[6],fa:e[7],beard:e[8],ex:EXS[e[9]]||'',eye:e[10]}),v:[330+p.s.n.length*23,'triangle'],say:{}}}}})();
 window.halcyon={LIVE,LES,isles,deep,inIsle,FOE,MINE,DROP,GAZE,SET,SETUI,RIVAL,CODE,MOUSE,shots,HOME,ALBUM,FAV,FAVS,PW,DR,MEDAL,vel,power,BOSS,GHOST,PHOTO,setWave(n){for(const f of foes){f.alive=false;f.g.visible=false}wave=n;waveT=.05},foes:()=>foes,LOOK,CREW,CREWS,V,EX,THINGS,WORLDS,T,scene,camera,renderer,SHIPS,HULLS,missiles,pickShip,special,explode,sound,allies,get ship(){return shipK},get spc(){return spc},set spc(v){spc=v},get odT(){return odT},fighters,choose,skipIntro,sen,zap,anchors,wakeUp,get intro(){return intro},wy,jetsGo,breach,ground,get cur(){return cur},set gate(g){gate=g},toggleView,get target(){return target},get lead(){return lead},step,pos,q,keys,press,play,whaleGo,GP,PADS,get rocks(){return rocks},render:draw,get s(){return{map,fall,pull,game,wave,kills,lives,nose,safe,mode,gate,time,score,shield,boost,speed,turnT,spinT,deadT,rocksHit,whaleT,done}},set gate(g){gate=g},set shield(v){shield=v},whale};
+/* The menu on a computer. The same buttons as on a phone, sorted into tabs. Phones keep the plain list, which scrolls well under a thumb. */
+if(!touch){const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e},grp=(c,...l)=>{const d=mk('div',c);d.append(...l.map(i=>$(i)));return d},bar=mk('div'),tabs=[];let cur0=null;bar.id='bar';
+  const shut=back=>{if(!cur0)return;cur0.p.hidden=true;cur0.b.setAttribute('aria-expanded',false);if(back)cur0.b.focus();cur0=null},
+    show=t=>{shut();cur0=t;t.p.hidden=false;t.b.setAttribute('aria-expanded',true);t.p.style.left='0';t.p.style.left=Math.max(0,Math.min(t.b.offsetLeft,bar.clientWidth-t.p.offsetWidth))+'px';t.p.style.top=t.b.offsetTop+t.b.offsetHeight+8+'px';t.p.style.maxHeight=Math.max(200,innerHeight-t.b.getBoundingClientRect().bottom-24)+'px'},
+    tab=(id,name,...parts)=>{const b=mk('button','tab'),p=mk('div','drop'),t={b,p,v:mk('b')};b.id='tab'+id;p.id='drop'+id;p.hidden=true;b.append(mk('small','',name),t.v);b.insertAdjacentHTML('beforeend','<svg width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><path d="M1.500 1.500 7 7l5.500-5.500"/></svg>');b.setAttribute('aria-expanded',false);b.setAttribute('aria-controls',p.id);p.append(...parts);b.onclick=()=>cur0===t?shut():show(t);tabs.push(t);return t};
+  const M=tab('Map','Map',$('maps'),$('modes'),grp('bt nx','exMap','exLog')),S1=tab('Ship','Ship and crew',$('ships'),$('shipBox'),grp('bt','shopO','crewO','albO')),Fr=tab('Friends','Friends',grp('bt','liveO','raceO')),Op=tab('Options','Options',grp('list','view','flip','msFly','mute','tune','setO')),He=tab('Help','Help',grp('bt','lesO'),$('keys'));
+  Op.v.textContent='Sound and flying';He.v.textContent='How to fly';
+  bar.append($('go'),$('again'),$('phoO'));for(const t of tabs)bar.append(t.b,t.p);$('foot').replaceChildren(bar,$('help'));document.body.classList.add('tabs');
+  const word=(e,t)=>{if(e.textContent!==t)e.textContent=t},on=i=>$(i).querySelector('[aria-pressed=true]')?.textContent.trim()||'',
+    sync=()=>{const l=$('lesO'),n=l.classList.contains('new');if(n!==(l.parentNode===bar))n?$('go').after(l):He.p.firstChild.append(l);word(M.v,on('maps')+(cur.open?'':', '+on('modes').toLowerCase()));word(S1.v,on('ships'));const f=$('liveO').textContent;word(Fr.v,f==='Fly with friends'?'Fly together':f.replace('Friends: ','').replace(/^r/,'R'));const g=$('liveO').classList.contains('new');if(g!==Fr.b.classList.contains('new'))Fr.b.classList.toggle('new',g);if($('menu').hidden)shut()};
+  new MutationObserver(sync).observe($('menu'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-pressed','class','hidden']});sync();
+  addEventListener('pointerdown',e=>{if(cur0&&!cur0.p.contains(e.target)&&!e.target.closest?.('.tab'))shut()},true);
+  bar.addEventListener('click',e=>{const b=e.target.closest('.drop button');if(b&&['exMap','exLog','shopO','crewO','albO','liveO','raceO','setO','lesO'].includes(b.id))shut()});
+  bar.addEventListener('focusout',e=>{if(cur0&&e.relatedTarget&&!cur0.p.contains(e.relatedTarget)&&e.relatedTarget!==cur0.b)shut()});
+  addEventListener('keydown',e=>{if(e.code==='Escape'&&cur0){e.preventDefault();e.stopImmediatePropagation();shut(true)}},true);addEventListener('resize',()=>{if(cur0)show(cur0)})}
 requestAnimationFrame(t=>{last=t;frame(t)});
 </script>
 </body>
