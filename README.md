@@ -1,4 +1,4 @@
-# Halcyon Drift
+# Kingfisher Drift
 
 A 3D space flying game for the browser. Race through gates, dogfight, or explore a huge galaxy with a story in three chapters, alone or live with up to 7 friends.
 
